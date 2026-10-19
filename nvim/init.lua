@@ -41,10 +41,6 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.expandtab = false
 
--- Indentation
-vim.opt.cindent = true
-vim.opt.smartindent = true
-
 -- Disable bells and whistles
 vim.opt.errorbells = false
 vim.opt.visualbell = true
