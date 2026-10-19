@@ -54,8 +54,15 @@ vim.opt.clipboard = "unnamed"
 
 -- Delete empty space from the end of lines on every save
 vim.api.nvim_create_autocmd("BufWritePre", {
-	callback = function()
-		vim.cmd([[%s/\s\+$//e]])
+	callback = function(ev)
+		-- Two trailing spaces are a hard line break in Markdown
+		if vim.bo[ev.buf].filetype == "markdown" then
+			return
+		end
+		-- Keep the cursor where it is and the last search pattern intact
+		local view = vim.fn.winsaveview()
+		vim.cmd([[keeppatterns %s/\s\+$//e]])
+		vim.fn.winrestview(view)
 	end,
 })
 
