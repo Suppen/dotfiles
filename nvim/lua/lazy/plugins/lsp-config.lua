@@ -47,15 +47,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		map("<leader>wl", function()
 			print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 		end, "List Workspace Folders")
-		map("<leader>gf", function()
-			vim.lsp.buf.format({
-				async = true,
-				filter = function(client)
-					-- JS/TS formatting is handled by Prettier via conform.nvim
-					return client.name ~= "ts_ls" and client.name ~= "eslint"
-				end,
-			})
-		end, "[F]ormat buffer")
 
 		-- Add key binding to organize imports in TypeScript
 		if client.name == "ts_ls" then
@@ -71,6 +62,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		if client.name == "eslint" then
 			vim.api.nvim_create_autocmd("BufWritePre", {
 				buffer = ev.buf,
+				group = vim.api.nvim_create_augroup("eslint_fix_all_" .. ev.buf, { clear = true }),
 				command = "LspEslintFixAll",
 			})
 		end
