@@ -27,8 +27,13 @@ return {
 			menu = { border = "rounded" },
 		},
 		sources = {
-			default = { "supermaven", "lsp", "path", "buffer" },
+			default = { "lazydev", "supermaven", "lsp", "path", "buffer" },
 			providers = {
+				lazydev = {
+					name = "LazyDev",
+					module = "lazydev.integrations.blink", -- require() and ---@module completions in Lua files
+					score_offset = 100,
+				},
 				supermaven = {
 					name = "supermaven",
 					module = "blink.compat.source",
