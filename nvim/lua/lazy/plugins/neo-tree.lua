@@ -4,69 +4,40 @@ return {
 	{
 		"nvim-neo-tree/neo-tree.nvim",
 		branch = "v3.x",
+		lazy = false, -- Neo-tree lazily loads itself
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"MunifTanjim/nui.nvim",
 			"nvim-tree/nvim-web-devicons",
 		},
-		keys = { "<leader>n" },
-		config = function()
-			-- Set up neo-tree itself
-			require("neo-tree").setup({
-				disable_netrw = true,
-				auto_close = true,
-				update_focused_file = {
-					enable = true,
-					update_cwd = true,
+		keys = {
+			{ "<leader>nt", "<cmd>Neotree filesystem toggle<cr>", desc = "Toggle Neotree filesystem" },
+			{ "<leader>ng", "<cmd>Neotree git_status toggle<cr>", desc = "Toggle Neotree git status" },
+			{ "<leader>nb", "<cmd>Neotree buffers toggle<cr>", desc = "Toggle Neotree buffers" },
+			{ "<leader>no", "<cmd>Neotree document_symbols toggle<cr>", desc = "Toggle Neotree symbol outline" },
+			{ "<leader>nf", "<cmd>Neotree reveal<cr>", desc = "Reveal file in Neotree" },
+		},
+		opts = {
+			close_if_last_window = true,
+			window = {
+				width = 30,
+				position = "left",
+				mappings = {
+					["s"] = "vsplit_with_window_picker",
+					["S"] = "split_with_window_picker",
+					["<cr>"] = "open_with_window_picker",
 				},
-				window = {
-					width = 30,
-					side = "left",
-					auto_resize = true,
-					mappings = {
-						["s"] = "vsplit_with_window_picker",
-						["S"] = "split_with_window_picker",
-						["<cr>"] = "open_with_window_picker",
-					},
-				},
-				sources = {
-					"filesystem",
-					"git_status",
-					"buffers",
-					"document_symbols",
-				},
-				filesystem = {
-					use_libuv_file_watcher = true,
-				},
-			})
-
-			-- Set up keymaps
-			vim.keymap.set(
-				"n",
-				"<leader>nt",
-				":Neotree filesystem toggle<CR>",
-				{ silent = true, desc = "Toggle Neotree filesystem" }
-			)
-			vim.keymap.set(
-				"n",
-				"<leader>ng",
-				":Neotree git_status toggle<CR>",
-				{ silent = true, desc = "Toggle Neotree git status" }
-			)
-			vim.keymap.set(
-				"n",
-				"<leader>nb",
-				":Neotree buffers toggle<CR>",
-				{ silent = true, desc = "Toggle Neotree buffers" }
-			)
-			vim.keymap.set(
-				"n",
-				"<leader>no",
-				":Neotree document_symbols toggle<CR>",
-				{ silent = true, desc = "Toggle Neotree symbol outline" }
-			)
-			vim.keymap.set("n", "<leader>nf", ":Neotree reveal<CR>", { silent = true, desc = "Reveal file in Neotree" })
-		end,
+			},
+			sources = {
+				"filesystem",
+				"git_status",
+				"buffers",
+				"document_symbols",
+			},
+			filesystem = {
+				use_libuv_file_watcher = true,
+			},
+		},
 	},
 	{
 		"antosha417/nvim-lsp-file-operations",
