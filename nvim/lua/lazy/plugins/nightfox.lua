@@ -19,7 +19,9 @@ return {
 
 				vim.api.nvim_set_hl(0, "LspReferenceText", { link = "Visual" })
 				vim.api.nvim_set_hl(0, "LspReferenceRead", { link = "Visual" })
-				vim.api.nvim_set_hl(0, "LspReferenceWrite", { bold = true, link = "Visual" })
+				-- A link ignores other attributes, so copy Visual and add bold
+				local visual = vim.api.nvim_get_hl(0, { name = "Visual", link = false })
+				vim.api.nvim_set_hl(0, "LspReferenceWrite", vim.tbl_extend("force", visual, { bold = true }))
 			end,
 		})
 
