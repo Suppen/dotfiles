@@ -32,28 +32,25 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		-- Buffer local mappings.
 		-- See `:help vim.lsp.*` for documentation on any of the below functions
-		local opts = { noremap = true, silent = true, buffer = ev.buf }
-		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts, { desc = "Go to [D]eclaration" })
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts, { desc = "Go to [D]efinition" })
-		vim.keymap.set("n", "gy", vim.lsp.buf.type_definition, opts, { desc = "Go to [T]ype [D]efinition" })
-		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts, { desc = "Go to [I]mplementation" })
-		--vim.keymap.set("n", "gr", vim.lsp.buf.references, opts) --Handled by telescope
-		vim.keymap.set("n", "K", vim.lsp.buf.hover, opts, { desc = "Show Hover" })
-		vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, opts, { desc = "Signature Help" })
-		vim.keymap.set("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, opts, { desc = "Add Workspace Folder" })
-		vim.keymap.set(
-			"n",
-			"<leader>wr",
-			vim.lsp.buf.remove_workspace_folder,
-			opts,
-			{ desc = "Remove Workspace Folder" }
-		)
-		vim.keymap.set("n", "<leader>wl", function()
+		local function map(lhs, rhs, desc)
+			vim.keymap.set("n", lhs, rhs, { silent = true, buffer = ev.buf, desc = desc })
+		end
+
+		map("gD", vim.lsp.buf.declaration, "Go to [D]eclaration")
+		map("gd", vim.lsp.buf.definition, "Go to [D]efinition")
+		map("gy", vim.lsp.buf.type_definition, "Go to [T]ype [D]efinition")
+		map("gi", vim.lsp.buf.implementation, "Go to [I]mplementation")
+		--map("gr", vim.lsp.buf.references) --Handled by telescope
+		map("K", vim.lsp.buf.hover, "Show Hover")
+		map("<C-k>", vim.lsp.buf.signature_help, "Signature Help")
+		map("<leader>wa", vim.lsp.buf.add_workspace_folder, "Add Workspace Folder")
+		map("<leader>wr", vim.lsp.buf.remove_workspace_folder, "Remove Workspace Folder")
+		map("<leader>wl", function()
 			print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-		end, opts, { desc = "List Workspace Folders" })
-		vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts, { desc = "Rename symbol" })
-		vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts, { desc = "[C]ode [A]ction" })
-		vim.keymap.set("n", "<leader>gf", function()
+		end, "List Workspace Folders")
+		map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+		map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
+		map("<leader>gf", function()
 			vim.lsp.buf.format({
 				async = true,
 				filter = function(client)
@@ -61,16 +58,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
 					return client.name ~= "ts_ls" and client.name ~= "eslint"
 				end,
 			})
-		end, opts)
+		end, "[F]ormat buffer")
 
 		-- Add key binding to organize imports in TypeScript
 		if client.name == "ts_ls" then
-			vim.keymap.set("n", "<leader>oi", function()
+			map("<leader>oi", function()
 				vim.lsp.buf.code_action({
 					apply = true,
 					context = { only = { "source.organizeImports" } },
 				})
-			end, opts, { desc = "[O]rganize [I]mports" })
+			end, "[O]rganize [I]mports")
 		end
 
 		-- Apply ESLint auto-fixes on save
