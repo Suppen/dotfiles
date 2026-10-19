@@ -76,4 +76,4 @@ vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99
 
 -- Load plugins
-require("lazy.lazy")
+require("config.lazy")

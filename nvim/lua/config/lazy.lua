@@ -1,7 +1,7 @@
 -- Install and load lazy, a plugin manager
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
-	vim.fn.system({
+	local out = vim.fn.system({
 		"git",
 		"clone",
 		"--filter=blob:none",
@@ -9,15 +9,17 @@ if not vim.uv.fs_stat(lazypath) then
 		"--branch=stable", -- latest stable release
 		lazypath,
 	})
+	if vim.v.shell_error ~= 0 then
+		vim.api.nvim_echo({
+			{ "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+			{ out, "WarningMsg" },
+			{ "\nPress any key to exit..." },
+		}, true, {})
+		vim.fn.getchar()
+		os.exit(1)
+	end
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Load lazy
-local status_ok, lazy = pcall(require, "lazy")
-if not status_ok then
-	print("Failed to load lazy.nvim")
-	return
-end
-
 -- Load plugins
-lazy.setup("lazy.plugins")
+require("lazy").setup("plugins")
