@@ -16,8 +16,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 -- Look and feel
-vim.opt.updatetime = 300 -- Update the cache on disk after this many milliseconds without activity
-vim.opt.mouse = "a" -- Enable mouse
+vim.opt.updatetime = 300 -- Milliseconds of inactivity before CursorHold fires (LSP reference highlights)
 vim.opt.scrolloff = 5 -- Show a few lines above/below the cursor when scrolling to top/bottom
 
 -- Wrap long lines
@@ -41,10 +40,6 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.expandtab = false
 
--- Disable bells and whistles
-vim.opt.errorbells = false
-vim.opt.visualbell = true
-
 -- Allow copy and paste from system clipboard
 vim.opt.clipboard = "unnamed"
 
@@ -64,15 +59,11 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 -- Turn off backup
 vim.opt.backup = false
-vim.opt.writebackup = true
 vim.opt.swapfile = false
 
--- Give more space for displaying messages
-vim.opt.cmdheight = 2
-
 -- Treesitter folding
-vim.wo.foldmethod = "expr"
-vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99
 
 -- Load plugins

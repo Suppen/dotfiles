@@ -11,12 +11,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(ev)
 		-- Enable inlay hints
 		local client = vim.lsp.get_client_by_id(ev.data.client_id)
-		if client.server_capabilities.inlayHintProvider then
+		if client:supports_method("textDocument/inlayHint", ev.buf) then
 			vim.lsp.inlay_hint.enable(true, { buffer = ev.buf })
 		end
 
-		-- in lsp-config.lua, inside the LspAttach callback
-		if client.server_capabilities.documentHighlightProvider then
+		-- Highlight references to the symbol under the cursor
+		if client:supports_method("textDocument/documentHighlight", ev.buf) then
 			local group = vim.api.nvim_create_augroup("lsp_document_highlight_" .. ev.buf, { clear = true })
 			vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 				buffer = ev.buf,
