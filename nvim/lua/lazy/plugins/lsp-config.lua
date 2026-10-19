@@ -39,8 +39,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		map("gD", vim.lsp.buf.declaration, "Go to [D]eclaration")
 		map("gd", vim.lsp.buf.definition, "Go to [D]efinition")
 		map("gy", vim.lsp.buf.type_definition, "Go to [T]ype [D]efinition")
-		map("gi", vim.lsp.buf.implementation, "Go to [I]mplementation")
-		--map("gr", vim.lsp.buf.references) --Handled by telescope
+		-- Neovim's defaults: grn rename, gra code action, gri implementation; grr references is handled by telescope
 		map("K", vim.lsp.buf.hover, "Show Hover")
 		map("<C-k>", vim.lsp.buf.signature_help, "Signature Help")
 		map("<leader>wa", vim.lsp.buf.add_workspace_folder, "Add Workspace Folder")
@@ -48,8 +47,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		map("<leader>wl", function()
 			print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 		end, "List Workspace Folders")
-		map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
-		map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
 		map("<leader>gf", function()
 			vim.lsp.buf.format({
 				async = true,
@@ -102,8 +99,6 @@ return {
 			"saghen/blink.cmp",
 		},
 		config = function()
-			vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { noremap = true, silent = true })
-
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 			local servers = {
