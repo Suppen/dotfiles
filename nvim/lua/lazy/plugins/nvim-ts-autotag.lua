@@ -9,9 +9,8 @@ return {
 		"typescript",
 		"javascriptreact",
 		"typescriptreact",
-		"typescript.tsx",
-		"javascript.jsx",
 		"xml",
 		"markdown",
 	},
+	opts = {},
 }
