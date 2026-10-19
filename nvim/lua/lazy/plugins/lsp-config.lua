@@ -72,7 +72,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 return {
 	-- Mason LSP manager
 	{
-		"williamboman/mason.nvim",
+		"mason-org/mason.nvim",
 		opts = {
 			ui = {
 				icons = {
@@ -83,30 +83,37 @@ return {
 			},
 		},
 	},
-	-- LSP config
+	-- Install servers through Mason and enable them
+	-- (blink.cmp adds its completion capabilities to every server by itself)
 	{
-		"neovim/nvim-lspconfig",
+		"mason-org/mason-lspconfig.nvim",
 		dependencies = {
-			"williamboman/mason.nvim",
+			"mason-org/mason.nvim",
+			"neovim/nvim-lspconfig",
 			"saghen/blink.cmp",
 		},
-		config = function()
-			local capabilities = require("blink.cmp").get_lsp_capabilities()
-
-			local servers = {
+		opts = {
+			ensure_installed = {
 				"lua_ls",
 				"ts_ls",
 				"eslint",
 				"html",
 				"cssls",
 				"tailwindcss",
-				"hls",
-				-- Rust is handled by rustaceanvim
-			}
-			for _, server in ipairs(servers) do
-				vim.lsp.enable(server)
-				vim.lsp.config(server, { capabilities = capabilities })
-			end
+			},
+			automatic_enable = {
+				exclude = {
+					"rust_analyzer", -- Rust is handled by rustaceanvim
+				},
+			},
+		},
+	},
+	-- LSP config
+	{
+		"neovim/nvim-lspconfig",
+		config = function()
+			-- HLS comes from ghcup to match the installed GHC, not from Mason, so enable it explicitly
+			vim.lsp.enable("hls")
 		end,
 	},
 }

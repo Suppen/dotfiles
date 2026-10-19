@@ -23,7 +23,7 @@ return {
 		lazy = false, -- The main branch does not support lazy loading
 		build = ":TSUpdate",
 		dependencies = {
-			"williamboman/mason.nvim", -- Provides the tree-sitter CLI and puts it on the PATH
+			"mason-org/mason.nvim", -- Provides the tree-sitter CLI and puts it on the PATH
 		},
 		config = function()
 			local ts = require("nvim-treesitter")
