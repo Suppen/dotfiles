@@ -8,10 +8,20 @@ return {
 			once = true,
 			callback = function()
 				local registry = require("mason-registry")
-				local ok, pkg = pcall(registry.get_package, "prettierd")
-				if ok and not pkg:is_installed() then
-					pkg:install()
-				end
+				registry.refresh(function()
+					local ok, pkg = pcall(registry.get_package, "prettierd")
+					if not ok then
+						vim.notify("prettierd not found in the Mason registry", vim.log.levels.ERROR)
+					elseif not pkg:is_installed() then
+						pkg:install({}, function(success, err)
+							if not success then
+								vim.schedule(function()
+									vim.notify("Installing prettierd failed: " .. tostring(err), vim.log.levels.ERROR)
+								end)
+							end
+						end)
+					end
+				end)
 			end,
 		})
 	end,
