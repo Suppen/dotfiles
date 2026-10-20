@@ -100,6 +100,7 @@ return {
 				"html",
 				"cssls",
 				"tailwindcss",
+				"jsonls",
 			},
 			automatic_enable = {
 				exclude = {
@@ -114,6 +115,24 @@ return {
 		config = function()
 			-- HLS comes from ghcup to match the installed GHC, not from Mason, so enable it explicitly
 			vim.lsp.enable("hls")
+
+			-- Validate and complete JSON files (package.json, tsconfig.json, ...) against their official schemas
+			vim.lsp.config("jsonls", {
+				-- Load the schema catalogue only when jsonls actually starts
+				before_init = function(_, config)
+					config.settings.json.schemas = require("schemastore").json.schemas()
+				end,
+				settings = {
+					json = {
+						validate = { enable = true },
+					},
+				},
+			})
 		end,
+	},
+	-- JSON schema catalogue for jsonls
+	{
+		"b0o/SchemaStore.nvim",
+		lazy = true,
 	},
 }
