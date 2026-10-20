@@ -34,4 +34,15 @@ return {
 			require("telescope").load_extension("ui-select")
 		end,
 	},
+	-- Faster, compiled sorter with fzf search syntax ('exact, !exclude, ^prefix, suffix$)
+	{
+		"nvim-telescope/telescope-fzf-native.nvim",
+		build = "make",
+		dependencies = {
+			"nvim-telescope/telescope.nvim",
+		},
+		config = function()
+			require("telescope").load_extension("fzf")
+		end,
+	},
 }
