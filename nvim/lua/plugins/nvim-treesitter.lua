@@ -1,4 +1,4 @@
--- Syntax highlighting
+-- Great awareness of the code
 
 local ensure_installed = {
 	"typescript",

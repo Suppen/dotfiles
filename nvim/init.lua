@@ -1,6 +1,10 @@
 -- Leader key is SPACE
 vim.g.mapleader = " "
 
+-- Norwegian layout: ø and æ act as [ and ] for all previous/next jumps
+vim.keymap.set({ "n", "x", "o" }, "ø", "[", { remap = true })
+vim.keymap.set({ "n", "x", "o" }, "æ", "]", { remap = true })
+
 -- Search all subdirectories of the root
 vim.opt.path:append("**")
 
