@@ -1,7 +1,7 @@
 -- AI Code completion
 
--- WARNING: I expect this to explode at any moment. Supermaven has been bought by Cursor, which has no plans of
--- continuing it
+-- INFO: Supermaven has apparently died. This was expected, as it was discontinued. It has been disabled. This file is
+-- kept because of the alternatives listed below. I just need to start using one of them
 --
 -- Alternatives:
 -- * Copilot
@@ -11,6 +11,7 @@
 
 return {
 	"supermaven-inc/supermaven-nvim",
+	enabled = false,
 	event = { "BufReadPre", "BufNewFile" },
 	opts = {
 		disable_inline_completion = true,
